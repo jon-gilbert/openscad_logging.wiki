@@ -4,7 +4,7 @@ Logging routines for emitting simple and consistent messages into OpenSCAD's con
 
 To use, add the following lines to the beginning of your file:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
 
 
 ...and then, set a `LOG_LEVEL` variable somewhere within your model file. See the `LOG_LEVEL` definition in
@@ -69,7 +69,7 @@ the log level you want.
 
 **Example 1:** Incorrectly calling `log_error()` *without* having set `LOG_LEVEL`:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     // LOG_LEVEL is not set to anything
     log_error("error message");       // nothing is emitted to the console
 
@@ -77,7 +77,7 @@ the log level you want.
 
 **Example 2:** Basic logging usage after setting `LOG_LEVEL`:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     //
     log_debug("debugging message");   // nothing is emitted to the console
@@ -87,7 +87,7 @@ the log level you want.
 
 **Example 3:** declaring `LOG_LEVEL` before logging.scad is included: placement of where `LOG_LEVEL` is declared may be anywhere:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     // in a file that has not yet declared the logging
     // inclusion, the level is set to LOG_WARNING's
     // numerical value:
@@ -103,7 +103,7 @@ the log level you want.
 
 **Example 4:** command-line declaration:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     $ openscad -D"LOG_LEVEL=2" file.scad
     // Only log messages with a level of "info" or higher will be emitted.
 
@@ -225,7 +225,7 @@ When invoked as a function, `log_debug()` returns `msg` if it should have emitte
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug("log message");
     // emits to the console:  ECHO: "DEBUG: log message"
@@ -234,7 +234,7 @@ When invoked as a function, `log_debug()` returns `msg` if it should have emitte
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug(["message with additional info:", 1]);
     // emits to the console:  ECHO: "DEBUG: message with additional info: 1"
@@ -243,7 +243,7 @@ When invoked as a function, `log_debug()` returns `msg` if it should have emitte
 
 **Example 3:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     function myfunc(v) = let( _ = log_debug("log message") ) v + 1;
     new_v = myfunc(1);
@@ -282,7 +282,7 @@ When invoked as a function, `log_debug_if()` returns the evaluated value of `tes
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug_if(true, "log message");
     // emits to the console:  ECHO: "DEBUG: log message"
@@ -291,7 +291,7 @@ When invoked as a function, `log_debug_if()` returns the evaluated value of `tes
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug_if(1 > 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "DEBUG: message with additional info: 1"
@@ -300,7 +300,7 @@ When invoked as a function, `log_debug_if()` returns the evaluated value of `tes
 
 **Example 3:** when invoked as a module and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug_if(0 > 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -309,7 +309,7 @@ When invoked as a function, `log_debug_if()` returns the evaluated value of `tes
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_debug_if(1 > 0, "log message");
     // emits to the console: ECHO: "DEBUG: log message"
@@ -319,7 +319,7 @@ When invoked as a function, `log_debug_if()` returns the evaluated value of `tes
 
 **Example 5:** when invoked as a function and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_debug_if(0 > 1, "log message");
     // nothing is emitted to the console
@@ -358,7 +358,7 @@ When invoked as a function, `log_debug_unless()` returns the evaluated value of 
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug_unless(false, "log message");
     // emits to the console:  ECHO: "DEBUG: log message"
@@ -367,7 +367,7 @@ When invoked as a function, `log_debug_unless()` returns the evaluated value of 
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug_unless(1 < 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "DEBUG: message with additional info: 1"
@@ -376,7 +376,7 @@ When invoked as a function, `log_debug_unless()` returns the evaluated value of 
 
 **Example 3:** when invoked as a module and `test` does not evaluate to false:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_debug_unless(0 < 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -385,7 +385,7 @@ When invoked as a function, `log_debug_unless()` returns the evaluated value of 
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_debug_unless(1 < 0, "log message");
     // emits to the console: ECHO: "DEBUG: log message"
@@ -395,7 +395,7 @@ When invoked as a function, `log_debug_unless()` returns the evaluated value of 
 
 **Example 5:** when invoked as a function and `test` does not evaluate to false:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_debug_unless(0 < 1, "log message");
     // nothing is emitted to the console
@@ -436,7 +436,7 @@ There is no corresponding `log_debug_assign()` module.
 
 **Example 1:** logging assignment information at a "debug" level: the variable `x` is assigned the value of `1`, and there is a log message saying this was done.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_DEBUG;
     x = log_debug_assign(1, "assigning 1 to x");
     // emits to the console: ECHO: "DEBUG: assigning 1 to x"
@@ -446,7 +446,7 @@ There is no corresponding `log_debug_assign()` module.
 
 **Example 2:** logging at an "info" level: the variable `x` is assigned the value of `1`, but because `LOG_LEVEL` is set higher than "debug", no message is emitted to the console log.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_INFO;
     x = log_debug_assign(1, "assigning 1 to x");
     // nothing is emitted to the console
@@ -485,7 +485,7 @@ When invoked as a function, `log_info()` returns `msg` if it should have emitted
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_INFO;
     log_info("log message");
     // emits to the console:  ECHO: "INFO: log message"
@@ -494,7 +494,7 @@ When invoked as a function, `log_info()` returns `msg` if it should have emitted
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_INFO;
     log_info(["message with additional info:", 1]);
     // emits to the console:  ECHO: "INFO: message with additional info: 1"
@@ -503,7 +503,7 @@ When invoked as a function, `log_info()` returns `msg` if it should have emitted
 
 **Example 3:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_INFO;
     function myfunc(v) = let( _ = log_info("log message") ) v + 1;
     new_v = myfunc(1);
@@ -542,7 +542,7 @@ When invoked as a function, `log_info_if()` returns the evaluated value of `test
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_INFO;
     log_info_if(true, "log message");
     // emits to the console:  ECHO: "INFO: log message"
@@ -551,7 +551,7 @@ When invoked as a function, `log_info_if()` returns the evaluated value of `test
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_INFO;
     log_info_if(1 > 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "INFO: message with additional info: 1"
@@ -560,7 +560,7 @@ When invoked as a function, `log_info_if()` returns the evaluated value of `test
 
 **Example 3:** when invoked as a module and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_info_if(0 > 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -569,7 +569,7 @@ When invoked as a function, `log_info_if()` returns the evaluated value of `test
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_info_if(1 > 0, "log message");
     // emits to the console: ECHO: "INFO: log message"
@@ -579,7 +579,7 @@ When invoked as a function, `log_info_if()` returns the evaluated value of `test
 
 **Example 5:** when invoked as a function and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_info_if(0 > 1, "log message");
     // nothing is emitted to the console
@@ -618,7 +618,7 @@ When invoked as a function, `log_info_unless()` returns the evaluated value of `
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_INFO;
     log_info_unless(false, "log message");
     // emits to the console:  ECHO: "INFO: log message"
@@ -627,7 +627,7 @@ When invoked as a function, `log_info_unless()` returns the evaluated value of `
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_INFO;
     log_info_unless(1 < 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "INFO: message with additional info: 1"
@@ -636,7 +636,7 @@ When invoked as a function, `log_info_unless()` returns the evaluated value of `
 
 **Example 3:** when invoked as a module and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     log_info_unless(0 < 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -645,7 +645,7 @@ When invoked as a function, `log_info_unless()` returns the evaluated value of `
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_info_unless(1 < 0, "log message");
     // emits to the console: ECHO: "INFO: log message"
@@ -655,7 +655,7 @@ When invoked as a function, `log_info_unless()` returns the evaluated value of `
 
 **Example 5:** when invoked as a function and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_DEBUG;
     v = log_info_unless(0 < 1, "log message");
     // nothing is emitted to the console
@@ -696,7 +696,7 @@ There is no corresponding `log_info_assign()` module.
 
 **Example 1:** logging assignment information at a "info" level: the variable `x` is assigned the value of `1`, and there is a log message saying this was done.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_INFO;
     x = log_info_assign(1, "assigning 1 to x");
     // emits to the console: ECHO: "INFO: assigning 1 to x"
@@ -706,7 +706,7 @@ There is no corresponding `log_info_assign()` module.
 
 **Example 2:** logging at an "warning" level: the variable `x` is assigned the value of `1`, but because `LOG_LEVEL` is set higher than "info", no message is emitted to the console log.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_WARNING;
     x = log_info_assign(1, "assigning 1 to x");
     // nothing is emitted to the console
@@ -745,7 +745,7 @@ When invoked as a function, `log_warning()` returns `msg` if it should have emit
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning("log message");
     // emits to the console:  ECHO: "WARNING: log message"
@@ -754,7 +754,7 @@ When invoked as a function, `log_warning()` returns `msg` if it should have emit
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning(["message with additional info:", 1]);
     // emits to the console:  ECHO: "WARNING: message with additional info: 1"
@@ -763,7 +763,7 @@ When invoked as a function, `log_warning()` returns `msg` if it should have emit
 
 **Example 3:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     function myfunc(v) = let( _ = log_warning("log message") ) v + 1;
     new_v = myfunc(1);
@@ -802,7 +802,7 @@ When invoked as a function, `log_warning_if()` returns the evaluated value of `t
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning_if(true, "log message");
     // emits to the console:  ECHO: "WARNING: log message"
@@ -811,7 +811,7 @@ When invoked as a function, `log_warning_if()` returns the evaluated value of `t
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning_if(1 > 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "WARNING: message with additional info: 1"
@@ -820,7 +820,7 @@ When invoked as a function, `log_warning_if()` returns the evaluated value of `t
 
 **Example 3:** when invoked as a module and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning_if(0 > 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -829,7 +829,7 @@ When invoked as a function, `log_warning_if()` returns the evaluated value of `t
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     v = log_warning_if(1 > 0, "log message");
     // emits to the console: ECHO: "WARNING: log message"
@@ -839,7 +839,7 @@ When invoked as a function, `log_warning_if()` returns the evaluated value of `t
 
 **Example 5:** when invoked as a function and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     v = log_warning_if(0 > 1, "log message");
     // nothing is emitted to the console
@@ -878,7 +878,7 @@ When invoked as a function, `log_warning_unless()` returns the evaluated value o
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning_unless(false, "log message");
     // emits to the console:  ECHO: "WARNING: log message"
@@ -887,7 +887,7 @@ When invoked as a function, `log_warning_unless()` returns the evaluated value o
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning_unless(1 < 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "WARNING: message with additional info: 1"
@@ -896,7 +896,7 @@ When invoked as a function, `log_warning_unless()` returns the evaluated value o
 
 **Example 3:** when invoked as a module and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     log_warning_unless(0 < 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -905,7 +905,7 @@ When invoked as a function, `log_warning_unless()` returns the evaluated value o
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     v = log_warning_unless(1 < 0, "log message");
     // emits to the console: ECHO: "WARNING: log message"
@@ -915,7 +915,7 @@ When invoked as a function, `log_warning_unless()` returns the evaluated value o
 
 **Example 5:** when invoked as a function and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     v = log_warning_unless(0 < 1, "log message");
     // nothing is emitted to the console
@@ -956,7 +956,7 @@ There is no corresponding `log_warning_assign()` module.
 
 **Example 1:** logging assignment information at a "warning" level: the variable `x` is assigned the value of `1`, and there is a log message saying this was done.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_WARNING;
     x = log_warning_assign(1, "assigning 1 to x");
     // emits to the console: ECHO: "WARNING: assigning 1 to x"
@@ -966,7 +966,7 @@ There is no corresponding `log_warning_assign()` module.
 
 **Example 2:** logging at an "error" level: the variable `x` is assigned the value of `1`, but because `LOG_LEVEL` is set higher than "warning", no message is emitted to the console log.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_ERROR;
     x = log_warning_assign(1, "assigning 1 to x");
     // nothing is emitted to the console
@@ -1005,7 +1005,7 @@ When invoked as a function, `log_error()` returns `msg` if it should have emitte
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error("log message");
     // emits to the console:  ECHO: "ERROR: log message"
@@ -1014,7 +1014,7 @@ When invoked as a function, `log_error()` returns `msg` if it should have emitte
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error(["message with additional info:", 1]);
     // emits to the console:  ECHO: "ERROR: message with additional info: 1"
@@ -1023,7 +1023,7 @@ When invoked as a function, `log_error()` returns `msg` if it should have emitte
 
 **Example 3:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     function myfunc(v) = let( _ = log_error("log message") ) v + 1;
     new_v = myfunc(1);
@@ -1062,7 +1062,7 @@ When invoked as a function, `log_error_if()` returns the evaluated value of `tes
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error_if(true, "log message");
     // emits to the console:  ECHO: "ERROR: log message"
@@ -1071,7 +1071,7 @@ When invoked as a function, `log_error_if()` returns the evaluated value of `tes
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error_if(1 > 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "ERROR: message with additional info: 1"
@@ -1080,7 +1080,7 @@ When invoked as a function, `log_error_if()` returns the evaluated value of `tes
 
 **Example 3:** when invoked as a module and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error_if(0 > 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -1089,7 +1089,7 @@ When invoked as a function, `log_error_if()` returns the evaluated value of `tes
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     v = log_error_if(1 > 0, "log message");
     // emits to the console: ECHO: "ERROR: log message"
@@ -1099,7 +1099,7 @@ When invoked as a function, `log_error_if()` returns the evaluated value of `tes
 
 **Example 5:** when invoked as a function and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     v = log_error_if(0 > 1, "log message");
     // nothing is emitted to the console
@@ -1138,7 +1138,7 @@ When invoked as a function, `log_error_unless()` returns the evaluated value of 
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error_unless(false, "log message");
     // emits to the console:  ECHO: "ERROR: log message"
@@ -1147,7 +1147,7 @@ When invoked as a function, `log_error_unless()` returns the evaluated value of 
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error_unless(1 < 0, ["message with additional info:", 1]);
     // emits to the console:  ECHO: "ERROR: message with additional info: 1"
@@ -1156,7 +1156,7 @@ When invoked as a function, `log_error_unless()` returns the evaluated value of 
 
 **Example 3:** when invoked as a module and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     log_error_unless(0 < 1, ["message with additional info:", 1]);
     // nothing is emitted to the console
@@ -1165,7 +1165,7 @@ When invoked as a function, `log_error_unless()` returns the evaluated value of 
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     v = log_error_unless(1 < 0, "log message");
     // emits to the console: ECHO: "ERROR: log message"
@@ -1175,7 +1175,7 @@ When invoked as a function, `log_error_unless()` returns the evaluated value of 
 
 **Example 5:** when invoked as a function and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_ERROR;
     v = log_error_unless(0 < 1, "log message");
     // nothing is emitted to the console
@@ -1216,7 +1216,7 @@ There is no corresponding `log_error_assign()` module.
 
 **Example 1:** logging assignment information at a "error" level: the variable `x` is assigned the value of `1`, and there is a log message saying this was done.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_ERROR;
     x = log_error_assign(1, "assigning 1 to x");
     // emits to the console: ECHO: "ERROR: assigning 1 to x"
@@ -1226,7 +1226,7 @@ There is no corresponding `log_error_assign()` module.
 
 **Example 2:** logging at an "fatal" level: the variable `x` is assigned the value of `1`, but because `LOG_LEVEL` is set higher than "error", no message is emitted to the console log.
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL=LOG_FATAL;
     x = log_error_assign(1, "assigning 1 to x");
     // nothing is emitted to the console
@@ -1266,7 +1266,7 @@ When invoked as a function, `log_fatal()` halts execution of the .scad file.
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal("log message");
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: log message" in file ..., line ...
@@ -1275,7 +1275,7 @@ When invoked as a function, `log_fatal()` halts execution of the .scad file.
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal(["message with additional info:", 1]);
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: message with addtional info: 1" in file ..., line ...
@@ -1284,7 +1284,7 @@ When invoked as a function, `log_fatal()` halts execution of the .scad file.
 
 **Example 3:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     function myfunc(v) = let( _ = log_fatal("log message") ) v + 1;
     new_v = myfunc(1);
@@ -1323,7 +1323,7 @@ When invoked as a function, `log_fatal_if()` halts execution of the .scad file.
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal_if(true, "log message");
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: log message" in file ..., line ...
@@ -1332,7 +1332,7 @@ When invoked as a function, `log_fatal_if()` halts execution of the .scad file.
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal_if(1 > 0, ["message with additional info:", 1]);
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: message with additional info: 1" in file ..., line ...
@@ -1341,7 +1341,7 @@ When invoked as a function, `log_fatal_if()` halts execution of the .scad file.
 
 **Example 3:** when invoked as a module and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal_if(0 > 1, ["message with additional info:", 1]);
     // nothing is emitted to the console, execution of the .scad file is *not* halted.
@@ -1350,7 +1350,7 @@ When invoked as a function, `log_fatal_if()` halts execution of the .scad file.
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     v = log_fatal_if(1 > 0, "log message");
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: log message" in file ..., line ...
@@ -1360,7 +1360,7 @@ When invoked as a function, `log_fatal_if()` halts execution of the .scad file.
 
 **Example 5:** when invoked as a function and `test` does not evaluate to true:
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     v = log_fatal_if(0 > 1, "log message");
     // nothing is emitted to the console
@@ -1399,7 +1399,7 @@ When invoked as a function, `log_fatal_unless()` halts execution of the .scad fi
 
 **Example 1:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal_unless(false, "log message");
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: log message" in file ..., line ...
@@ -1408,7 +1408,7 @@ When invoked as a function, `log_fatal_unless()` halts execution of the .scad fi
 
 **Example 2:** when invoked as a module
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal_unless(1 < 0, ["message with additional info:", 1]);
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: message with additional info: 1" in file ..., line ...
@@ -1417,7 +1417,7 @@ When invoked as a function, `log_fatal_unless()` halts execution of the .scad fi
 
 **Example 3:** when invoked as a module and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     log_fatal_unless(0 < 1, ["message with additional info:", 1]);
     // nothing is emitted to the console, execution of the .scad file is *not* halted.
@@ -1426,7 +1426,7 @@ When invoked as a function, `log_fatal_unless()` halts execution of the .scad fi
 
 **Example 4:** when invoked as a function
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     v = log_fatal_unless(1 < 0, "log message");
     // emits to the console:  ERROR: Assertion 'false' failed: "FATAL: log message" in file ..., line ...
@@ -1436,7 +1436,7 @@ When invoked as a function, `log_fatal_unless()` halts execution of the .scad fi
 
 **Example 5:** when invoked as a function and `test` does not evaluate to false
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_FATAL;
     v = log_fatal_unless(0 < 1, "log message");
     // nothing is emitted to the console
@@ -1627,7 +1627,7 @@ comparisons without a globally-set `LOG_LEVEL`.
 
 **Example 1:** 
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     LOG_LEVEL = LOG_WARNING;
     echo(log_match(LOG_DEBUG));
     // emits:  ECHO: false
@@ -1638,7 +1638,7 @@ comparisons without a globally-set `LOG_LEVEL`.
 
 **Example 2:** 
 
-    include <logging.scad>
+    include <openscad_logging/logging.scad>
     echo(log_match(LOG_ERROR, LOG_ERROR));
     // emits:  ECHO: true
     echo(log_match(LOG_DEBUG, LOG_ERROR));
